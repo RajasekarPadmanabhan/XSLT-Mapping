@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    
+    <!-- Template for the root element -->
+    <xsl:template match="/">
+        <html>
+            <head>
+                <title>Customer Report</title>
+            </head>
+            <body>
+                <h1>Customer Information</h1>
+                <xsl:apply-templates select="customers/customer"/>
+            </body>
+        </html>
+    </xsl:template>
+    
+    <!-- Template for each customer -->
+    <xsl:template match="customer">
+        <div class="customer">
+            <h2>Customer Details</h2>
+            <p>ID: <xsl:value-of select="@id"/></p>
+            <p>Name: <xsl:value-of select="name"/></p>
+            <p>Email: <xsl:value-of select="contact/email"/></p>
+            
+            <!-- Variable for full address -->
+            <xsl:variable name="fullAddress" select="concat(address/street, ', ', address/city, ', ', address/country)"/>
+            <p>Address: <xsl:value-of select="$fullAddress"/></p>
+            
+            <!-- Conditional display for VIP customers -->
+            <xsl:if test="@type='VIP'">
+                <p class="vip">VIP Customer</p>
+            </xsl:if>
+            
+            <!-- Display orders if any -->
+            <xsl:if test="orders/order">
+                <h3>Orders:</h3>
+                <ul>
+                    <xsl:for-each select="orders/order">
+                        <li>
+                            Order #<xsl:value-of select="@orderNumber"/> - 
+                            <xsl:value-of select="product"/> - 
+                            $<xsl:value-of select="price"/>
+                            
+                            <!-- Display status based on conditions -->
+                            <xsl:choose>
+                                <xsl:when test="status='completed'">
+                                    <span class="completed">✓ Completed</span>
+                                </xsl:when>
+                                <xsl:when test="status='pending'">
+                                    <span class="pending">⏳ Pending</span>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <span class="unknown">❓ Unknown Status</span>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                        </li>
+                    </xsl:for-each>
+                </ul>
+                
+                <!-- Calculate total order value -->
+                <p>Total Orders Value: $<xsl:value-of select="sum(orders/order/price)"/></p>
+            </xsl:if>
+            
+            <!-- Create dynamic elements -->
+            <xsl:element name="div">
+                <xsl:attribute name="class">customer-summary</xsl:attribute>
+                <xsl:attribute name="data-customer-id">
+                    <xsl:value-of select="@id"/>
+                </xsl:attribute>
+                <p>Summary for <xsl:value-of select="name"/></p>
+            </xsl:element>
+        </div>
+    </xsl:template>
+    
+    <!-- Template for contact information -->
+    <xsl:template match="contact">
+        <div class="contact-info">
+            <p>Phone: <xsl:value-of select="phone"/></p>
+            <p>Email: <xsl:value-of select="email"/></p>
+        </div>
+    </xsl:template>
+    
+</xsl:stylesheet>

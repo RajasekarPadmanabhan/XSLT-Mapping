@@ -1,0 +1,1958 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt1="http://adidasGroup/schema/cdm/basicTypes/v1" xmlns:md="http://adidasGroup.com/schema/cdm/messageContext/v2" xmlns:ns="http://adidasGroup.com/schema/DeliveryNote/MessageSchema/v0" xmlns:dl="http://adidasGroup.com/schema/cdm/delivery/v1_1_1" xmlns:sho="http://adidasGroup.com/schema/cdm/sharedObjects/v2_3_5" xmlns:so="http://adidasGroup.com/schema/cdm/salesOrder/v0" xmlns:sho1="http://adidasGroup.com/schema/cdm/sharedObjects/v2" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" version="2.0">
+    <xsl:param name="Start"/>
+    <xsl:template name="TransformXMLToJSON-input" match="/">
+        <Delivery>
+            <DeliveryNote>
+                <MsgCtx>
+                    <MetaData>
+                        <xsl:for-each select="$Start/ns:MsgCtx/md:MetaData/bt1:referenceDocument[@key=('SAPTicketNo','ZCOM_SystemId','ZCOM_Destination1','ZCOM_Destination2','ZCOM_Tcode')]">
+                            <referenceDocument>
+                                <xsl:if test="@value">
+                                    <value>
+                                        <xsl:value-of select="@value"/>
+                                    </value>
+                                </xsl:if>
+                                <xsl:if test="@key">
+                                    <key>
+                                        <xsl:value-of select="@key"/>
+                                    </key>
+                                </xsl:if>
+                            </referenceDocument>
+                        </xsl:for-each>
+                    </MetaData>
+                </MsgCtx>
+                <Delivery>
+                    <DeliveryHeader>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:DocumentType">
+                            <DocumentType>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:DocumentType"/>
+                            </DocumentType>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryNumber">
+                            <DeliveryNumber>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryNumber"/>
+                            </DeliveryNumber>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:SalesOrganization">
+                            <SalesOrganization>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:SalesOrganization"/>
+                            </SalesOrganization>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingPoint">
+                            <ShippingPoint>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingPoint"/>
+                            </ShippingPoint>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingType">
+                            <ShippingType>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingType"/>
+                            </ShippingType>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:BillOfLadingNumber">
+                            <BillOfLadingNumber>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:BillOfLadingNumber"/>
+                            </BillOfLadingNumber>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:TotalWeight">
+                            <TotalWeight>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TotalWeight"/>
+                            </TotalWeight>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:TotalNumberOfPackages">
+                            <TotalNumberOfPackages>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TotalNumberOfPackages"/>
+                            </TotalNumberOfPackages>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:MeansOfTransportType">
+                            <MeansOfTransportType>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:MeansOfTransportType"/>
+                            </MeansOfTransportType>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:MeansOfTransportId">
+                            <MeansOfTransportId>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:MeansOfTransportId"/>
+                            </MeansOfTransportId>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:AdditionalDateQualifier">
+                            <AdditionalDateQualifier>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:AdditionalDateQualifier"/>
+                            </AdditionalDateQualifier>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ParentDeliveryGroup">
+                            <ParentDeliveryGroup>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ParentDeliveryGroup"/>
+                            </ParentDeliveryGroup>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryType">
+                            <DeliveryType>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryType"/>
+                            </DeliveryType>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:SpecialHandlingIndicator">
+                            <SpecialHandlingIndicator>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:SpecialHandlingIndicator"/>
+                            </SpecialHandlingIndicator>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ExportIndicator">
+                            <ExportIndicator>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ExportIndicator"/>
+                            </ExportIndicator>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:IncoTermsPart1">
+                            <IncoTermsPart1>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:IncoTermsPart1"/>
+                            </IncoTermsPart1>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:IncoTermsPart2">
+                            <IncoTermsPart2>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:IncoTermsPart2"/>
+                            </IncoTermsPart2>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ExternalIdentification">
+                            <ExternalIdentification>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ExternalIdentification"/>
+                            </ExternalIdentification>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingConditions">
+                            <ShippingConditions>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingConditions"/>
+                            </ShippingConditions>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:LocalDeliveryPriority">
+                            <LocalDeliveryPriority>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:LocalDeliveryPriority"/>
+                            </LocalDeliveryPriority>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ParentDeliveryNumber">
+                            <ParentDeliveryNumber>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ParentDeliveryNumber"/>
+                            </ParentDeliveryNumber>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:OriginalDeliveryPriority">
+                            <OriginalDeliveryPriority>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:OriginalDeliveryPriority"/>
+                            </OriginalDeliveryPriority>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:SDDocumentCurrency">
+                            <SDDocumentCurrency>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:SDDocumentCurrency"/>
+                            </SDDocumentCurrency>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransitTimeFromGI">
+                            <TransitTimeFromGI>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransitTimeFromGI"/>
+                            </TransitTimeFromGI>
+                        </xsl:if>
+                        <xsl:choose>
+                            <xsl:when test="string-length(xsd:string($Start/dl:Delivery/dl:DeliveryHeader/dl:TransitDurationDays))>0">
+                                <TransitDurationDays>
+                                    <xsl:value-of select="xsd:int($Start/dl:Delivery/dl:DeliveryHeader/dl:TransitDurationDays)"/>
+                                </TransitDurationDays>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <TransitDurationDays>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </TransitDurationDays>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransportationLeadTime">
+                            <TransportationLeadTime>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransportationLeadTime"/>
+                            </TransportationLeadTime>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransportationLeadTimeDays">
+                            <TransportationLeadTimeDays>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TransportationLeadTimeDays"/>
+                            </TransportationLeadTimeDays>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeFrom1">
+                            <ArrivaltimeFrom1>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeFrom1"/>
+                            </ArrivaltimeFrom1>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeTo1">
+                            <ArrivaltimeTo1>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeTo1"/>
+                            </ArrivaltimeTo1>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeFrom2">
+                            <ArrivaltimeFrom2>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeFrom2"/>
+                            </ArrivaltimeFrom2>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeTo2">
+                            <ArrivaltimeTo2>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ArrivaltimeTo2"/>
+                            </ArrivaltimeTo2>
+                        </xsl:if>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:WarehouseProcessingLeadTime">
+                            <WarehouseProcessingLeadTime>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:WarehouseProcessingLeadTime"/>
+                            </WarehouseProcessingLeadTime>
+                        </xsl:if>
+                        <xsl:choose>
+                            <xsl:when test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ShippingConditions = &quot;D1&quot;">
+                                <ExportFlag>
+                                    <xsl:value-of select="'1'"/>
+                                </ExportFlag>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <ExportFlag>
+                                    <xsl:value-of select="&quot;0&quot;"/>
+                                </ExportFlag>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:osServiceLevel">
+                            <osServiceLevel>
+                                <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:osServiceLevel"/>
+                            </osServiceLevel>
+                        </xsl:if>
+                        <TextList>
+                            <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:TextList/sho:text">
+                                <text>
+                                    <lineCount>
+                                        <xsl:value-of select="@lineCount"/>
+                                    </lineCount>
+                                    <xsl:if test="@text">
+                                        <text>
+                                            <xsl:value-of select="@text"/>
+                                        </text>
+                                    </xsl:if>
+                                    <textType>
+                                        <xsl:value-of select="@textType"/>
+                                    </textType>
+                                </text>
+                            </xsl:for-each>
+                        </TextList>
+                        <PartnerList>
+                            <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:PartnerList/sho:Partner[sho:PartnerRole=('SH','SP')]">
+                                <Partner>
+                                    <PartnerRole>
+                                        <xsl:value-of select="sho:PartnerRole"/>
+                                    </PartnerRole>
+                                    <PartnerNo>
+                                        <xsl:value-of select="sho:PartnerNo"/>
+                                    </PartnerNo>
+                                    <xsl:for-each select="sho:PartnerAddress">
+                                        <PartnerAddress>
+                                            <PartnerRole>
+                                                <xsl:value-of select="sho:PartnerRole"/>
+                                            </PartnerRole>
+                                            <PartnerNo>
+                                                <xsl:value-of select="sho:PartnerNo"/>
+                                            </PartnerNo>
+                                            <xsl:if test="sho:AddressIndicator">
+                                                <AddressIndicator>
+                                                    <xsl:value-of select="sho:AddressIndicator"/>
+                                                </AddressIndicator>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Name1">
+                                                <Name1>
+                                                    <xsl:value-of select="sho:Name1"/>
+                                                </Name1>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Name2">
+                                                <Name2>
+                                                    <xsl:value-of select="sho:Name2"/>
+                                                </Name2>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Name3">
+                                                <Name3>
+                                                    <xsl:value-of select="sho:Name3"/>
+                                                </Name3>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Name4">
+                                                <Name4>
+                                                    <xsl:value-of select="sho:Name4"/>
+                                                </Name4>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Street">
+                                                <Street>
+                                                    <xsl:value-of select="sho:Street"/>
+                                                </Street>
+                                            </xsl:if>
+                                            <xsl:if test="sho:PostCode">
+                                                <PostCode>
+                                                    <xsl:value-of select="sho:PostCode"/>
+                                                </PostCode>
+                                            </xsl:if>
+                                            <xsl:if test="sho:City">
+                                                <City>
+                                                    <xsl:value-of select="sho:City"/>
+                                                </City>
+                                            </xsl:if>
+                                            <xsl:if test="sho:CountryCode">
+                                                <CountryCode>
+                                                    <xsl:value-of select="sho:CountryCode"/>
+                                                </CountryCode>
+                                            </xsl:if>
+                                            <xsl:if test="sho:RegionCode">
+                                                <RegionCode>
+                                                    <xsl:value-of select="sho:RegionCode"/>
+                                                </RegionCode>
+                                            </xsl:if>
+                                            <xsl:if test="sho:PhoneNo">
+                                                <PhoneNo>
+                                                    <xsl:value-of select="sho:PhoneNo"/>
+                                                </PhoneNo>
+                                            </xsl:if>
+                                            <xsl:if test="sho:CareOfName">
+                                                <CareOfName>
+                                                    <xsl:value-of select="sho:CareOfName"/>
+                                                </CareOfName>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Street2">
+                                                <Street2>
+                                                    <xsl:value-of select="sho:Street2"/>
+                                                </Street2>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Street3">
+                                                <Street3>
+                                                    <xsl:value-of select="sho:Street3"/>
+                                                </Street3>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Street4">
+                                                <Street4>
+                                                    <xsl:value-of select="sho:Street4"/>
+                                                </Street4>
+                                            </xsl:if>
+                                            <xsl:if test="sho:Street5">
+                                                <Street5>
+                                                    <xsl:value-of select="sho:Street5"/>
+                                                </Street5>
+                                            </xsl:if>
+                                            <xsl:if test="sho:AccountNumberOfVendor">
+                                                <AccountNumberOfVendor>
+                                                    <xsl:value-of select="sho:AccountNumberOfVendor"/>
+                                                </AccountNumberOfVendor>
+                                            </xsl:if>
+                                            <xsl:if test="sho:StreetAndHouse">
+                                                <StreetAndHouse>
+                                                    <xsl:value-of select="sho:StreetAndHouse"/>
+                                                </StreetAndHouse>
+                                            </xsl:if>
+                                            <xsl:if test="sho:BuyingGroupMemberShip">
+                                                <BuyingGroupMemberShip>
+                                                    <xsl:value-of select="sho:BuyingGroupMemberShip"/>
+                                                </BuyingGroupMemberShip>
+                                            </xsl:if>
+                                            <xsl:if test="sho:HouseNo">
+                                                <HouseNo>
+                                                    <xsl:value-of select="sho:HouseNo"/>
+                                                </HouseNo>
+                                            </xsl:if>
+                                            <xsl:if test="sho:HouseNoSuppl">
+                                                <HouseNoSuppl>
+                                                    <xsl:value-of select="sho:HouseNoSuppl"/>
+                                                </HouseNoSuppl>
+                                            </xsl:if>
+                                            <xsl:if test="sho:AddressRemark">
+                                                <AddressRemark>
+                                                    <xsl:value-of select="sho:AddressRemark"/>
+                                                </AddressRemark>
+                                            </xsl:if>
+                                            <xsl:if test="sho:District">
+                                                <District>
+                                                    <xsl:value-of select="sho:District"/>
+                                                </District>
+                                            </xsl:if>
+                                            <xsl:for-each select="../sho:CstmAttrList">
+                                                <CstmAttrList>
+                                                    <xsl:for-each select="sho:CstmAttr[@id='STCD1' or @id='STCD2' or @id='STCD3' or @id='KATR2']">
+                                                        <CstmAttr>
+                                                            <id>
+                                                                <xsl:value-of select="@id"/>
+                                                            </id>
+                                                            <xsl:for-each select="sho:AttrValue">
+                                                                <AttrValue>
+                                                                    <xsl:value-of select="."/>
+                                                                </AttrValue>
+                                                            </xsl:for-each>
+                                                        </CstmAttr>
+                                                    </xsl:for-each>
+                                                </CstmAttrList>
+                                            </xsl:for-each>
+                                        </PartnerAddress>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="sho:PartnerMasterData">
+                                        <PartnerMasterData>
+                                            <xsl:if test="@phoneNO">
+                                                <phoneNO>
+                                                    <xsl:value-of select="@phoneNO"/>
+                                                </phoneNO>
+                                            </xsl:if>
+                                            <xsl:if test="@custGrp1">
+                                                <custGrp1>
+                                                    <xsl:value-of select="@custGrp1"/>
+                                                </custGrp1>
+                                            </xsl:if>
+                                            <xsl:if test="@custGrp3">
+                                                <custGrp3>
+                                                    <xsl:value-of select="@custGrp3"/>
+                                                </custGrp3>
+                                            </xsl:if>
+                                            <xsl:if test="@langKey">
+                                                <langKey>
+                                                    <xsl:value-of select="@langKey"/>
+                                                </langKey>
+                                            </xsl:if>
+                                            <xsl:if test="@custGrp5">
+                                                <custGrp5>
+                                                    <xsl:value-of select="@custGrp5"/>
+                                                </custGrp5>
+                                            </xsl:if>
+                                            <xsl:if test="@intlLocNo">
+                                                <intlLocNo>
+                                                    <xsl:value-of select="@intlLocNo"/>
+                                                </intlLocNo>
+                                            </xsl:if>
+                                            <xsl:if test="@intlLocNo1">
+                                                <intlLocNo1>
+                                                    <xsl:value-of select="@intlLocNo1"/>
+                                                </intlLocNo1>
+                                            </xsl:if>
+                                            <xsl:if test="@ilnChkDigit">
+                                                <inlChkDigit>
+                                                    <xsl:value-of select="@ilnChkDigit"/>
+                                                </inlChkDigit>
+                                            </xsl:if>
+                                            <xsl:if test="@accountAtCustomer">
+                                                <accountAtCustomer>
+                                                    <xsl:value-of select="@accountAtCustomer"/>
+                                                </accountAtCustomer>
+                                            </xsl:if>
+                                            <CstmAttrList>
+                                                <xsl:for-each select="sho:CstmAttrList/sho:CstmAttr">
+                                                    <CstmAttr>
+                                                        <id>
+                                                            <xsl:value-of select="'CustID'"/>
+                                                        </id>
+                                                        <xsl:for-each select="sho:AttrValue">
+                                                            <AttrValue>
+                                                                <xsl:value-of select="."/>
+                                                            </AttrValue>
+                                                        </xsl:for-each>
+                                                    </CstmAttr>
+                                                </xsl:for-each>
+                                            </CstmAttrList>
+                                        </PartnerMasterData>
+                                    </xsl:for-each>
+                                </Partner>
+                            </xsl:for-each>
+                        </PartnerList>
+                        <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:CstmAttrList">
+                            <CstmAttrList>
+                                <xsl:for-each select="sho:CstmAttr[@id='RemitoNo' or @id='ROUTE' or @id='ATNAM']">
+                                    <CstmAttr>
+                                        <id>
+                                            <xsl:value-of select="@id"/>
+                                        </id>
+                                        <xsl:for-each select="sho:AttrValue">
+                                            <AttrValue>
+                                                <xsl:value-of select="."/>
+                                            </AttrValue>
+                                        </xsl:for-each>
+                                    </CstmAttr>
+                                </xsl:for-each>
+                            </CstmAttrList>
+                        </xsl:for-each>
+                        <DateList>
+                            <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:DateList/sho:DateList">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="@category"/>
+                                    </category>
+                                    <dateValue>
+                                        <xsl:value-of select="@dateValue"/>
+                                    </dateValue>
+                                </DateList>
+                            </xsl:for-each>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:PlannedGoodsMovementDate)">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'PlannedGoodsMovementDate'"/>
+                                    </category>
+                                    <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:PlannedGoodsMovementDate">
+                                        <dateValue>
+                                            <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:PlannedGoodsMovementDate"/>
+                                        </dateValue>
+                                    </xsl:if>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:ActualGoodsMovementDate)">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'ActualGoodsMovementDate'"/>
+                                    </category>
+                                    <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:ActualGoodsMovementDate">
+                                        <dateValue>
+                                            <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:ActualGoodsMovementDate"/>
+                                        </dateValue>
+                                    </xsl:if>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:CreationDate)">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'CreationDate'"/>
+                                    </category>
+                                    <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:CreationDate">
+                                        <dateValue>
+                                            <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:CreationDate"/>
+                                        </dateValue>
+                                    </xsl:if>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryDate)">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'DeliveryDate'"/>
+                                    </category>
+                                    <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryDate">
+                                        <dateValue>
+                                            <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryDate"/>
+                                        </dateValue>
+                                    </xsl:if>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:AdditionalDate) or&#xD;&#xA;$Start/dl:Delivery/dl:DeliveryHeader/dl:DeliveryType='NL'">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'AdditionalDate'"/>
+                                    </category>
+                                    <xsl:choose>
+                                        <xsl:when test="$Start/dl:Delivery/dl:DeliveryHeader/dl:DateList/sho:DateList/@category='DocumentDateInDocument'">
+                                            <dateValue>
+                                                <xsl:value-of select="format-date(tib:add-to-date(xsd:date($Start/dl:Delivery/dl:DeliveryHeader/dl:DateList/sho:DateList[@category='DocumentDateInDocument']/@dateValue),0,0,90), &quot;[Y0001]-[M01]-[D01]&quot;)"/>
+                                            </dateValue>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:AdditionalDate">
+                                                <dateValue>
+                                                    <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:AdditionalDate"/>
+                                                </dateValue>
+                                            </xsl:if>
+                                        </xsl:otherwise>
+                                    </xsl:choose>
+                                    <qualf>
+                                        <xsl:value-of select="&quot;B1&quot;"/>
+                                    </qualf>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:PickingDate)">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'PickingDate'"/>
+                                    </category>
+                                    <xsl:if test="$Start/dl:Delivery/dl:DeliveryHeader/dl:PickingDate">
+                                        <dateValue>
+                                            <xsl:value-of select="$Start/dl:Delivery/dl:DeliveryHeader/dl:PickingDate"/>
+                                        </dateValue>
+                                    </xsl:if>
+                                </DateList>
+                            </xsl:if>
+                            <xsl:if test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0'])">
+                                <DateList>
+                                    <category>
+                                        <xsl:value-of select="'osCommitDate'"/>
+                                    </category>
+                                    <dateValue>
+                                        <xsl:value-of select="concat(&#xD;&#xA;tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 4),'-',&#xD;&#xA;tib:right(tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 6), 2),'-',&#xD;&#xA;tib:right(tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 8), 2),'T', &#xD;&#xA;tib:right(tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 10), 2),':',&#xD;&#xA;tib:right(tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 12), 2),':', &#xD;&#xA;tib:right(tib:left($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event[@eventID='YADI020' and @verType='0']/@startDate, 14), 2),'Z')"/>
+                                    </dateValue>
+                                </DateList>
+                            </xsl:if>
+                        </DateList>
+                        <EventList>
+                            <xsl:choose>
+                                <xsl:when test="exists($Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event)">
+                                    <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:EventList/sho:Event">
+                                        <Event>
+                                            <xsl:if test="@eventID">
+                                                <EventId>
+                                                    <xsl:value-of select="@eventID"/>
+                                                </EventId>
+                                            </xsl:if>
+                                            <xsl:if test="@verType">
+                                                <VersionType>
+                                                    <xsl:value-of select="@verType"/>
+                                                </VersionType>
+                                            </xsl:if>
+                                            <xsl:choose>
+                                                <xsl:when test="exists(@verType)">
+                                                    <xsl:if test="@startDate">
+                                                        <StartDate>
+                                                            <xsl:value-of select="@startDate"/>
+                                                        </StartDate>
+                                                    </xsl:if>
+                                                </xsl:when>
+                                            </xsl:choose>
+                                            <xsl:if test="@startTimeZone">
+                                                <StartTimeZone>
+                                                    <xsl:value-of select="@startTimeZone"/>
+                                                </StartTimeZone>
+                                            </xsl:if>
+                                            <xsl:choose>
+                                                <xsl:when test="exists(@startTimeZone)">
+                                                    <xsl:if test="@endDate">
+                                                        <EndDate>
+                                                            <xsl:value-of select="@endDate"/>
+                                                        </EndDate>
+                                                    </xsl:if>
+                                                </xsl:when>
+                                            </xsl:choose>
+                                            <xsl:if test="@endTimeZone">
+                                                <EndTimeZone>
+                                                    <xsl:value-of select="@endTimeZone"/>
+                                                </EndTimeZone>
+                                            </xsl:if>
+                                        </Event>
+                                    </xsl:for-each>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <Event>
+                                        <EventId>
+                                            <xsl:value-of select="''"/>
+                                        </EventId>
+                                        <VersionType>
+                                            <xsl:value-of select="''"/>
+                                        </VersionType>
+                                        <StartDate>
+                                            <xsl:value-of select="''"/>
+                                        </StartDate>
+                                        <StartTimeZone>
+                                            <xsl:value-of select="''"/>
+                                        </StartTimeZone>
+                                        <EndDate>
+                                            <xsl:value-of select="''"/>
+                                        </EndDate>
+                                        <EndTimeZone>
+                                            <xsl:value-of select="''"/>
+                                        </EndTimeZone>
+                                    </Event>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                        </EventList>
+                        <StatusList>
+                            <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryHeader/dl:StatusList/sho:Status">
+                                <Status>
+                                    <xsl:if test="@code">
+                                        <code>
+                                            <xsl:value-of select="@code"/>
+                                        </code>
+                                    </xsl:if>
+                                    <xsl:if test="@desc">
+                                        <desc>
+                                            <xsl:value-of select="@desc"/>
+                                        </desc>
+                                    </xsl:if>
+                                    <xsl:if test="@lang">
+                                        <lang>
+                                            <xsl:value-of select="@lang"/>
+                                        </lang>
+                                    </xsl:if>
+                                    <xsl:if test="@category">
+                                        <category>
+                                            <xsl:value-of select="@category"/>
+                                        </category>
+                                    </xsl:if>
+                                </Status>
+                                <xsl:if test="exists(../../dl:OverallCreditStatus)">
+                                    <Status>
+                                        <code>
+                                            <xsl:value-of select="'ZTIB_CMGST'"/>
+                                        </code>
+                                        <xsl:if test="../../dl:OverallCreditStatus">
+                                            <desc>
+                                                <xsl:value-of select="../../dl:OverallCreditStatus"/>
+                                            </desc>
+                                        </xsl:if>
+                                        <lang>
+                                            <xsl:value-of select="'EN'"/>
+                                        </lang>
+                                        <category>
+                                            <xsl:value-of select="'CMGST'"/>
+                                        </category>
+                                    </Status>
+                                </xsl:if>
+                                <xsl:if test="exists(../../dl:OverallPickingStatus)">
+                                    <Status>
+                                        <code>
+                                            <xsl:value-of select="' ZTIB_KOSTK'"/>
+                                        </code>
+                                        <xsl:if test="../../dl:OverallPickingStatus">
+                                            <desc>
+                                                <xsl:value-of select="../../dl:OverallPickingStatus"/>
+                                            </desc>
+                                        </xsl:if>
+                                        <lang>
+                                            <xsl:value-of select="'EN'"/>
+                                        </lang>
+                                        <category>
+                                            <xsl:value-of select="'KOSTK'"/>
+                                        </category>
+                                    </Status>
+                                </xsl:if>
+                                <xsl:if test="exists(../../dl:OverallGoodsMovementStatus)">
+                                    <Status>
+                                        <code>
+                                            <xsl:value-of select="'ZTIB_WBSTK'"/>
+                                        </code>
+                                        <xsl:if test="../../dl:OverallGoodsMovementStatus">
+                                            <desc>
+                                                <xsl:value-of select="../../dl:OverallGoodsMovementStatus"/>
+                                            </desc>
+                                        </xsl:if>
+                                        <lang>
+                                            <xsl:value-of select="'EN'"/>
+                                        </lang>
+                                        <category>
+                                            <xsl:value-of select="'WBSTK'"/>
+                                        </category>
+                                    </Status>
+                                </xsl:if>
+                            </xsl:for-each>
+                        </StatusList>
+                    </DeliveryHeader>
+                    <DeliveryItemList>
+                        <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']">
+                            <DeliveryItem>
+                                <xsl:variable name="RetailerColour" select="dl:RetailerColour"/>
+                                <xsl:variable name="RetailerDepartment" select="dl:RetailerDepartment"/>
+                                <xsl:variable name="sizeIndex" select="dl:SourcingSizeCd3"/>
+                                <xsl:variable name="var" select="dl:DeliveryLine='0'"/>
+                                <DocumentType>
+                                    <xsl:value-of select="dl:DocumentType"/>
+                                </DocumentType>
+                                <DeliveryNumber>
+                                    <xsl:value-of select="dl:DeliveryNumber"/>
+                                </DeliveryNumber>
+                                <DeliveryItem>
+                                    <xsl:value-of select="dl:DeliveryItem"/>
+                                </DeliveryItem>
+                                <DeliveryLine>
+                                    <xsl:value-of select="dl:DeliveryLine"/>
+                                </DeliveryLine>
+                                <ValueAddedServicesList>
+                                    <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem/dl:ValueAddedServicesList/sho:valueAddedService[@vasType=('S','L','P')]">
+                                        <xsl:choose>
+                                            <xsl:when test="@vasType='S'">
+                                                <valueAddedService>
+                                                    <vasType>
+                                                        <xsl:value-of select="@vasType"/>
+                                                    </vasType>
+                                                    <vasCode>
+                                                        <xsl:value-of select="if (@vasType='S') then xsd:byte(concat ('S_',@vasCode)) else xsd:byte(@vasCode)"/>
+                                                    </vasCode>
+                                                    <xsl:if test="@vasCodeDesc">
+                                                        <vasCodeDesc>
+                                                            <xsl:value-of select="@vasCodeDesc"/>
+                                                        </vasCodeDesc>
+                                                    </xsl:if>
+                                                    <vasField1>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField1>
+                                                    <vasField2>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField2>
+                                                    <vasField3>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField3>
+                                                </valueAddedService>
+                                            </xsl:when>
+                                            <xsl:when test="@vasType=&quot;P&quot; and count(@vasType='L' and @vasCode='L15')>0"/>
+                                            <xsl:otherwise>
+                                                <xsl:choose>
+                                                    <xsl:when test="@vasCode='L03' and exists(@vasField1) and exists(@vasField2) and exists(@vasField3)">
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:choose>
+                                                                <xsl:when test="exists($RetailerColour)">
+                                                                    <xsl:if test="$RetailerColour">
+                                                                        <vasField1>
+                                                                            <xsl:value-of select="$RetailerColour"/>
+                                                                        </vasField1>
+                                                                    </xsl:if>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <vasField1>
+                                                                        <xsl:value-of select="''"/>
+                                                                    </vasField1>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:when>
+                                                    <xsl:when test="@vasCode='L10' and &#xD;&#xA;exists(@vasField1) and&#xD;&#xA;exists(@vasField2) and&#xD;&#xA;exists(@vasField3)">
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:choose>
+                                                                <xsl:when test="exists($RetailerDepartment)">
+                                                                    <xsl:if test="$RetailerDepartment">
+                                                                        <vasField1>
+                                                                            <xsl:value-of select="$RetailerDepartment"/>
+                                                                        </vasField1>
+                                                                    </xsl:if>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <vasField1>
+                                                                        <xsl:value-of select="''"/>
+                                                                    </vasField1>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:when>
+                                                    <xsl:otherwise>
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField1">
+                                                                <vasField1>
+                                                                    <xsl:value-of select="@vasField1"/>
+                                                                </vasField1>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:otherwise>
+                                                </xsl:choose>
+                                            </xsl:otherwise>
+                                        </xsl:choose>
+                                    </xsl:for-each>
+                                </ValueAddedServicesList>
+                                <xsl:choose>
+                                    <xsl:when test="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 18, 1)='E' and string-length(substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 0, 10))>0">
+                                        <ReferenceDocument>
+                                            <xsl:value-of select="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 0, 10)"/>
+                                        </ReferenceDocument>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:if test="dl:ReferenceDocument">
+                                            <ReferenceDocument>
+                                                <xsl:value-of select="dl:ReferenceDocument"/>
+                                            </ReferenceDocument>
+                                        </xsl:if>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                <xsl:choose>
+                                    <xsl:when test="count(../../dl:DeliveryHeader/dl:PartnerList/sho:Partner[sho:PartnerRole=('SP','AG') and sho:PartnerNo='5500004429'])>0 and count($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine='0']/dl:ValueAddedServicesList/sho:valueAddedService[@vasCode='L15' and @vasField1='MSP'])>0">
+                                        <ReferenceDocumentItem>
+                                            <xsl:value-of select="'000010'"/>
+                                        </ReferenceDocumentItem>
+                                    </xsl:when>
+                                    <xsl:when test="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 18, 1)='E' and string-length(substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text[@textType=('0002','ZD04')]/@text, 11, 6))>0">
+                                        <ReferenceDocumentItem>
+                                            <xsl:value-of select="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text[@textType=('0002','ZD04')]/@text, 11, 6)"/>
+                                        </ReferenceDocumentItem>
+                                    </xsl:when>
+                                </xsl:choose>
+                                <xsl:if test="dl:DistributionCenter">
+                                    <DistributionCenter>
+                                        <xsl:value-of select="dl:DistributionCenter"/>
+                                    </DistributionCenter>
+                                </xsl:if>
+                                <xsl:if test="dl:ArticleNo">
+                                    <ArticleNo>
+                                        <xsl:value-of select="dl:ArticleNo"/>
+                                    </ArticleNo>
+                                </xsl:if>
+                                <xsl:choose>
+                                    <xsl:when test="string-length(dl:SpecialStockIndicator)>0">
+                                        <xsl:if test="dl:SpecialStockIndicator">
+                                            <SpecialStockIndicator>
+                                                <xsl:value-of select="dl:SpecialStockIndicator"/>
+                                            </SpecialStockIndicator>
+                                        </xsl:if>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <SpecialStockIndicator>
+                                            <xsl:value-of select="'0'"/>
+                                        </SpecialStockIndicator>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                <xsl:if test="dl:BrandCode">
+                                    <BrandCode>
+                                        <xsl:value-of select="dl:BrandCode"/>
+                                    </BrandCode>
+                                </xsl:if>
+                                <PriceCondList>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType='NETPR']">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=&quot;NETWR&quot;]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=&quot;ICPRICE&quot;]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=('ZDVK','ZED1','ZED2')]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                </PriceCondList>
+                                <TextList>
+                                    <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem/dl:TextList/sho:text">
+                                        <text>
+                                            <lineCount>
+                                                <xsl:value-of select="@lineCount"/>
+                                            </lineCount>
+                                            <xsl:choose>
+                                                <xsl:when test="substring(@text, 18, 1)='E' and string-length(substring(@text, 19, 19))>0">
+                                                    <text>
+                                                        <xsl:value-of select="substring(@text, 19, 19)"/>
+                                                    </text>
+                                                </xsl:when>
+                                                <xsl:otherwise>
+                                                    <xsl:if test="@text">
+                                                        <text>
+                                                            <xsl:value-of select="@text"/>
+                                                        </text>
+                                                    </xsl:if>
+                                                </xsl:otherwise>
+                                            </xsl:choose>
+                                            <textType>
+                                                <xsl:value-of select="@textType"/>
+                                            </textType>
+                                        </text>
+                                    </xsl:for-each>
+                                </TextList>
+                            </DeliveryItem>
+                        </xsl:for-each>
+                        <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine!='0']">
+                            <DeliveryItem>
+                                <xsl:variable name="RetailerColour" select="dl:RetailerColour"/>
+                                <xsl:variable name="RetailerDepartment" select="dl:RetailerDepartment"/>
+                                <xsl:variable name="sizeIndex" select="dl:SourcingSizeCd3"/>
+                                <xsl:variable name="var" select="dl:DeliveryLine='0'"/>
+                                <DocumentType>
+                                    <xsl:value-of select="dl:DocumentType"/>
+                                </DocumentType>
+                                <DeliveryNumber>
+                                    <xsl:value-of select="dl:DeliveryNumber"/>
+                                </DeliveryNumber>
+                                <DeliveryItem>
+                                    <xsl:value-of select="dl:DeliveryItem"/>
+                                </DeliveryItem>
+                                <DeliveryLine>
+                                    <xsl:value-of select="dl:DeliveryLine"/>
+                                </DeliveryLine>
+                                <xsl:if test="dl:LocalSizeDescription">
+                                    <LocalSizeDescription>
+                                        <xsl:value-of select="dl:LocalSizeDescription"/>
+                                    </LocalSizeDescription>
+                                </xsl:if>
+                                <ValueAddedServicesList>
+                                    <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine='0']/dl:ValueAddedServicesList/sho:valueAddedService[@vasType=('S','L','P')]">
+                                        <xsl:choose>
+                                            <xsl:when test="@vasType='S'">
+                                                <valueAddedService>
+                                                    <vasType>
+                                                        <xsl:value-of select="@vasType"/>
+                                                    </vasType>
+                                                    <vasCode>
+                                                        <xsl:value-of select="if (@vasType='S') then xsd:byte(concat ('S_',@vasCode)) else xsd:byte(@vasCode)"/>
+                                                    </vasCode>
+                                                    <xsl:if test="@vasCodeDesc">
+                                                        <vasCodeDesc>
+                                                            <xsl:value-of select="@vasCodeDesc"/>
+                                                        </vasCodeDesc>
+                                                    </xsl:if>
+                                                    <xsl:if test="@vasMaterial">
+                                                        <vasMaterial>
+                                                            <xsl:value-of select="@vasMaterial"/>
+                                                        </vasMaterial>
+                                                    </xsl:if>
+                                                    <vasField1>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField1>
+                                                    <vasField2>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField2>
+                                                    <vasField3>
+                                                        <xsl:value-of select="''"/>
+                                                    </vasField3>
+                                                </valueAddedService>
+                                            </xsl:when>
+                                            <xsl:when test="@vasType=&quot;P&quot; and count(@vasType='L' and @vasCode='L15')>0"/>
+                                            <xsl:otherwise>
+                                                <xsl:choose>
+                                                    <xsl:when test="@vasCode='L03' and exists(@vasField1) and exists(@vasField2) and exists(@vasField3)">
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasMaterial">
+                                                                <vasMaterial>
+                                                                    <xsl:value-of select="@vasMaterial"/>
+                                                                </vasMaterial>
+                                                            </xsl:if>
+                                                            <xsl:choose>
+                                                                <xsl:when test="exists($RetailerColour)">
+                                                                    <xsl:if test="$RetailerColour">
+                                                                        <vasField1>
+                                                                            <xsl:value-of select="$RetailerColour"/>
+                                                                        </vasField1>
+                                                                    </xsl:if>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <vasField1>
+                                                                        <xsl:value-of select="''"/>
+                                                                    </vasField1>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:when>
+                                                    <xsl:when test="@vasCode='L10' and &#xD;&#xA;exists(@vasField1) and&#xD;&#xA;exists(@vasField2) and&#xD;&#xA;exists(@vasField3)">
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasMaterial">
+                                                                <vasMaterial>
+                                                                    <xsl:value-of select="@vasMaterial"/>
+                                                                </vasMaterial>
+                                                            </xsl:if>
+                                                            <xsl:choose>
+                                                                <xsl:when test="exists($RetailerDepartment)">
+                                                                    <xsl:if test="$RetailerDepartment">
+                                                                        <vasField1>
+                                                                            <xsl:value-of select="$RetailerDepartment"/>
+                                                                        </vasField1>
+                                                                    </xsl:if>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <vasField1>
+                                                                        <xsl:value-of select="''"/>
+                                                                    </vasField1>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:when>
+                                                    <xsl:otherwise>
+                                                        <valueAddedService>
+                                                            <vasType>
+                                                                <xsl:value-of select="@vasType"/>
+                                                            </vasType>
+                                                            <vasCode>
+                                                                <xsl:value-of select="xsd:byte(@vasCode)"/>
+                                                            </vasCode>
+                                                            <xsl:if test="@vasCodeDesc">
+                                                                <vasCodeDesc>
+                                                                    <xsl:value-of select="@vasCodeDesc"/>
+                                                                </vasCodeDesc>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasMaterial">
+                                                                <vasMaterial>
+                                                                    <xsl:value-of select="@vasMaterial"/>
+                                                                </vasMaterial>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField1">
+                                                                <vasField1>
+                                                                    <xsl:value-of select="@vasField1"/>
+                                                                </vasField1>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField2">
+                                                                <vasField2>
+                                                                    <xsl:value-of select="@vasField2"/>
+                                                                </vasField2>
+                                                            </xsl:if>
+                                                            <xsl:if test="@vasField3">
+                                                                <vasField3>
+                                                                    <xsl:value-of select="@vasField3"/>
+                                                                </vasField3>
+                                                            </xsl:if>
+                                                        </valueAddedService>
+                                                    </xsl:otherwise>
+                                                </xsl:choose>
+                                            </xsl:otherwise>
+                                        </xsl:choose>
+                                    </xsl:for-each>
+                                </ValueAddedServicesList>
+                                <xsl:for-each select="dl:CstmAttrList">
+                                    <CstmAttrList>
+                                        <xsl:for-each select="sho:CstmAttr[@id='J_4KRCAT']">
+                                            <CstmAttr>
+                                                <id>
+                                                    <xsl:value-of select="@id"/>
+                                                </id>
+                                                <xsl:for-each select="sho:AttrValue">
+                                                    <AttrValue>
+                                                        <xsl:value-of select="."/>
+                                                    </AttrValue>
+                                                </xsl:for-each>
+                                            </CstmAttr>
+                                        </xsl:for-each>
+                                    </CstmAttrList>
+                                </xsl:for-each>
+                                <xsl:choose>
+                                    <xsl:when test="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 18, 1)='E' and string-length(substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 0, 10))>0">
+                                        <ReferenceDocument>
+                                            <xsl:value-of select="substring($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text/@text, 0, 10)"/>
+                                        </ReferenceDocument>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:if test="dl:ReferenceDocument">
+                                            <ReferenceDocument>
+                                                <xsl:value-of select="dl:ReferenceDocument"/>
+                                            </ReferenceDocument>
+                                        </xsl:if>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                <xsl:if test="count(../../dl:DeliveryHeader/dl:PartnerList/sho:Partner[sho:PartnerRole=('SP','AG') and sho:PartnerNo='5500004429'])>0 and count($Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine='0']/dl:ValueAddedServicesList/sho:valueAddedService[@vasCode='L15' and @vasField1='MSP'])>0">
+                                    <ReferenceDocumentItem>
+                                        <xsl:value-of select="'000010'"/>
+                                    </ReferenceDocumentItem>
+                                </xsl:if>
+                                <xsl:if test="dl:ReferenceDocumentLine">
+                                    <ReferenceDocumentLine>
+                                        <xsl:value-of select="dl:ReferenceDocumentLine"/>
+                                    </ReferenceDocumentLine>
+                                </xsl:if>
+                                <xsl:if test="dl:CustomerArticleNumber">
+                                    <CustomerArticleNumber>
+                                        <xsl:value-of select="dl:CustomerArticleNumber"/>
+                                    </CustomerArticleNumber>
+                                </xsl:if>
+                                <xsl:if test="dl:SourcingSizeCd3">
+                                    <SourcingSizeCd3>
+                                        <xsl:value-of select="dl:SourcingSizeCd3"/>
+                                    </SourcingSizeCd3>
+                                </xsl:if>
+                                <xsl:if test="dl:SourcingSizeCd2">
+                                    <SourcingSizeCd2>
+                                        <xsl:value-of select="dl:SourcingSizeCd2"/>
+                                    </SourcingSizeCd2>
+                                </xsl:if>
+                                <xsl:if test="dl:SalesSizeDescription">
+                                    <SalesSizeDescription>
+                                        <xsl:value-of select="dl:SalesSizeDescription"/>
+                                    </SalesSizeDescription>
+                                </xsl:if>
+                                <xsl:if test="dl:MaterialAvailabilityDate">
+                                    <MaterialAvailabilityDate>
+                                        <xsl:value-of select="dl:MaterialAvailabilityDate"/>
+                                    </MaterialAvailabilityDate>
+                                </xsl:if>
+                                <xsl:if test="dl:WarehouseDeliveryDate">
+                                    <WarehouseDeliveryDate>
+                                        <xsl:value-of select="dl:WarehouseDeliveryDate"/>
+                                    </WarehouseDeliveryDate>
+                                </xsl:if>
+                                <xsl:if test="dl:DeliveryQuantity">
+                                    <DeliveryQuantity>
+                                        <xsl:value-of select="dl:DeliveryQuantity"/>
+                                    </DeliveryQuantity>
+                                </xsl:if>
+                                <xsl:if test="dl:ActualDeliveredQuantity">
+                                    <ActualDeliveredQuantity>
+                                        <xsl:value-of select="dl:ActualDeliveredQuantity"/>
+                                    </ActualDeliveredQuantity>
+                                </xsl:if>
+                                <xsl:if test="dl:SalesUnit">
+                                    <SalesUnit>
+                                        <xsl:value-of select="dl:SalesUnit"/>
+                                    </SalesUnit>
+                                </xsl:if>
+                                <xsl:if test="dl:GrossWeight">
+                                    <GrossWeight>
+                                        <xsl:value-of select="dl:GrossWeight"/>
+                                    </GrossWeight>
+                                </xsl:if>
+                                <xsl:if test="dl:WeightUnit">
+                                    <WeightUnit>
+                                        <xsl:value-of select="dl:WeightUnit"/>
+                                    </WeightUnit>
+                                </xsl:if>
+                                <xsl:if test="dl:Volume">
+                                    <Volume>
+                                        <xsl:value-of select="dl:Volume"/>
+                                    </Volume>
+                                </xsl:if>
+                                <xsl:if test="dl:VolumeUnit">
+                                    <VolumeUnit>
+                                        <xsl:value-of select="dl:VolumeUnit"/>
+                                    </VolumeUnit>
+                                </xsl:if>
+                                <xsl:if test="dl:PickingStatus">
+                                    <PickingStatus>
+                                        <xsl:value-of select="dl:PickingStatus"/>
+                                    </PickingStatus>
+                                </xsl:if>
+                                <xsl:if test="dl:GoodsMovementStatus">
+                                    <GoodsMovementStatus>
+                                        <xsl:value-of select="dl:GoodsMovementStatus"/>
+                                    </GoodsMovementStatus>
+                                </xsl:if>
+                                <xsl:if test="dl:StockCategory">
+                                    <StockCategory>
+                                        <xsl:value-of select="dl:StockCategory"/>
+                                    </StockCategory>
+                                </xsl:if>
+                                <xsl:if test="dl:StorageLocation">
+                                    <StorageLocation>
+                                        <xsl:value-of select="dl:StorageLocation"/>
+                                    </StorageLocation>
+                                </xsl:if>
+                                <xsl:if test="dl:InternationalArticleNumber">
+                                    <InternationalArticleNumber>
+                                        <xsl:value-of select="dl:InternationalArticleNumber"/>
+                                    </InternationalArticleNumber>
+                                </xsl:if>
+                                <xsl:if test="dl:InternationalArticleNumber_UPC">
+                                    <InternationalArticleNumber_UPC>
+                                        <xsl:value-of select="dl:InternationalArticleNumber_UPC"/>
+                                    </InternationalArticleNumber_UPC>
+                                </xsl:if>
+                                <xsl:if test="dl:RetailerSKU">
+                                    <RetailerSKU>
+                                        <xsl:value-of select="dl:RetailerSKU"/>
+                                    </RetailerSKU>
+                                </xsl:if>
+                                <xsl:if test="dl:RetailerSize">
+                                    <RetailerSize>
+                                        <xsl:value-of select="dl:RetailerSize"/>
+                                    </RetailerSize>
+                                </xsl:if>
+                                <xsl:if test="dl:RetailerProductGroup">
+                                    <RetailerProductGroup>
+                                        <xsl:value-of select="dl:RetailerProductGroup"/>
+                                    </RetailerProductGroup>
+                                </xsl:if>
+                                <xsl:if test="dl:RetailerColour">
+                                    <RetailerColour>
+                                        <xsl:value-of select="dl:RetailerColour"/>
+                                    </RetailerColour>
+                                </xsl:if>
+                                <xsl:if test="dl:RetailerDepartment">
+                                    <RetailerDepartment>
+                                        <xsl:value-of select="dl:RetailerDepartment"/>
+                                    </RetailerDepartment>
+                                </xsl:if>
+                                <xsl:if test="dl:CustomsStatus">
+                                    <CustomsStatus>
+                                        <xsl:value-of select="dl:CustomsStatus"/>
+                                    </CustomsStatus>
+                                </xsl:if>
+                                <xsl:if test="dl:CountryOfOrigin">
+                                    <CountryOfOrigin>
+                                        <xsl:value-of select="dl:CountryOfOrigin"/>
+                                    </CountryOfOrigin>
+                                </xsl:if>
+                                <xsl:if test="dl:LVS_Id">
+                                    <LVS_Id>
+                                        <xsl:value-of select="dl:LVS_Id"/>
+                                    </LVS_Id>
+                                </xsl:if>
+                                <ItemName>
+                                    <xsl:value-of select="concat(dl:ArticleNo,'_',dl:SourcingSizeCd3)"/>
+                                </ItemName>
+                                <PriceCondList>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType='NETPR']">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=&quot;NETWR&quot;]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=&quot;ICPRICE&quot;]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="dl:PriceCondList/sho:priceCondition[@conditionType=('ZDVK','ZED1','ZED2')]">
+                                        <priceCondition>
+                                            <conditionType>
+                                                <xsl:value-of select="@conditionType"/>
+                                            </conditionType>
+                                            <xsl:if test="@calculationType">
+                                                <calculationType>
+                                                    <xsl:value-of select="@calculationType"/>
+                                                </calculationType>
+                                            </xsl:if>
+                                            <xsl:for-each select="sho:conditionCurrencyValue">
+                                                <conditionCurrencyValue>
+                                                    <xsl:if test="@currency">
+                                                        <currency>
+                                                            <xsl:value-of select="@currency"/>
+                                                        </currency>
+                                                    </xsl:if>
+                                                </conditionCurrencyValue>
+                                            </xsl:for-each>
+                                        </priceCondition>
+                                    </xsl:for-each>
+                                </PriceCondList>
+                                <DateList>
+                                    <xsl:if test="exists(dl:RequestedDeliveryDate)">
+                                        <DateList>
+                                            <category>
+                                                <xsl:value-of select="'RequestedDeliveryDate'"/>
+                                            </category>
+                                            <xsl:if test="dl:RequestedDeliveryDate">
+                                                <dateValue>
+                                                    <xsl:value-of select="dl:RequestedDeliveryDate"/>
+                                                </dateValue>
+                                            </xsl:if>
+                                        </DateList>
+                                    </xsl:if>
+                                    <xsl:if test="exists(dl:MaterialAvailabilityDate)">
+                                        <DateList>
+                                            <category>
+                                                <xsl:value-of select="'MaterialAvailabilityDate'"/>
+                                            </category>
+                                            <xsl:if test="dl:RequestedDeliveryDate">
+                                                <xsl:if test="dl:MaterialAvailabilityDate">
+                                                    <dateValue>
+                                                        <xsl:value-of select="dl:MaterialAvailabilityDate"/>
+                                                    </dateValue>
+                                                </xsl:if>
+                                            </xsl:if>
+                                        </DateList>
+                                    </xsl:if>
+                                    <xsl:if test="exists(dl:WarehouseDeliveryDate)">
+                                        <DateList>
+                                            <category>
+                                                <xsl:value-of select="'WarehouseDeliveryDate'"/>
+                                            </category>
+                                            <xsl:if test="dl:WarehouseDeliveryDate">
+                                                <dateValue>
+                                                    <xsl:value-of select="dl:WarehouseDeliveryDate"/>
+                                                </dateValue>
+                                            </xsl:if>
+                                        </DateList>
+                                    </xsl:if>
+                                </DateList>
+                                <QuantityList>
+                                    <xsl:for-each select="dl:QuantityList/sho:QuantityList">
+                                        <QuantityList>
+                                            <category>
+                                                <xsl:value-of select="@category"/>
+                                            </category>
+                                            <xsl:if test="@uom">
+                                                <value>
+                                                    <xsl:value-of select="@uom"/>
+                                                </value>
+                                            </xsl:if>
+                                            <uom>
+                                                <xsl:value-of select="@value"/>
+                                            </uom>
+                                        </QuantityList>
+                                    </xsl:for-each>
+                                    <xsl:if test="string-length(xsd:string(dl:DeliveryQuantity))>0">
+                                        <QuantityList>
+                                            <category>
+                                                <xsl:value-of select="'DeliveryQuantity'"/>
+                                            </category>
+                                            <xsl:if test="dl:DeliveryQuantity">
+                                                <value>
+                                                    <xsl:value-of select="dl:DeliveryQuantity"/>
+                                                </value>
+                                            </xsl:if>
+                                            <xsl:if test="dl:SalesUnit">
+                                                <uom>
+                                                    <xsl:value-of select="dl:SalesUnit"/>
+                                                </uom>
+                                            </xsl:if>
+                                        </QuantityList>
+                                    </xsl:if>
+                                </QuantityList>
+                                <StatusList>
+                                    <xsl:if test="exists(dl:PickingStatus)">
+                                        <Status>
+                                            <code>
+                                                <xsl:value-of select="'ZTIB_KOSTA'"/>
+                                            </code>
+                                            <xsl:if test="dl:PickingStatus">
+                                                <desc>
+                                                    <xsl:value-of select="dl:PickingStatus"/>
+                                                </desc>
+                                            </xsl:if>
+                                            <lang>
+                                                <xsl:value-of select="'EN'"/>
+                                            </lang>
+                                            <category>
+                                                <xsl:value-of select="'KOSTA'"/>
+                                            </category>
+                                        </Status>
+                                    </xsl:if>
+                                    <xsl:if test="exists(dl:GoodsMovementStatus)">
+                                        <Status>
+                                            <code>
+                                                <xsl:value-of select="'ZTIB_WBSTA'"/>
+                                            </code>
+                                            <xsl:if test="dl:GoodsMovementStatus">
+                                                <desc>
+                                                    <xsl:value-of select="dl:GoodsMovementStatus"/>
+                                                </desc>
+                                            </xsl:if>
+                                            <lang>
+                                                <xsl:value-of select="'EN'"/>
+                                            </lang>
+                                            <category>
+                                                <xsl:value-of select="'WBSTA'"/>
+                                            </category>
+                                        </Status>
+                                    </xsl:if>
+                                </StatusList>
+                                <CaseLotList>
+                                    <xsl:for-each select="dl:CaseLotList/sho:CaseLot[sho:CaseLotHeader/@NoOfUnits!=0]">
+                                        <CaseLot>
+                                            <xsl:for-each select="sho:CaseLotHeader[@NoOfUnits>0]">
+                                                <CaseLotHeader>
+                                                    <xsl:variable name="LineCount" select="@LineCount"/>
+                                                    <LineCount>
+                                                        <xsl:value-of select="@LineCount"/>
+                                                    </LineCount>
+                                                    <CaseLotDescription>
+                                                        <xsl:value-of select="@CaseLotDescription"/>
+                                                    </CaseLotDescription>
+                                                    <NoOfCaseLots>
+                                                        <xsl:value-of select="@NoOfCaseLots"/>
+                                                    </NoOfCaseLots>
+                                                    <NoOfUnits>
+                                                        <xsl:value-of select="@NoOfUnits"/>
+                                                    </NoOfUnits>
+                                                    <NoOfPolyBags>
+                                                        <xsl:value-of select="@NoOfPolyBags"/>
+                                                    </NoOfPolyBags>
+                                                    <QtyPerCarton>
+                                                        <xsl:value-of select="@QtyPerCarton"/>
+                                                    </QtyPerCarton>
+                                                </CaseLotHeader>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="sho:CaseLotItem[@SizeIndex=$sizeIndex and @LineCount=../sho:CaseLotHeader[@NoOfUnits!='0']/@LineCount]">
+                                                <CaseLotItem>
+                                                    <DocumentLine>
+                                                        <xsl:value-of select="../../../dl:DeliveryLine"/>
+                                                    </DocumentLine>
+                                                    <LineCount>
+                                                        <xsl:value-of select="@LineCount"/>
+                                                    </LineCount>
+                                                    <SizeIndex>
+                                                        <xsl:value-of select="@SizeIndex"/>
+                                                    </SizeIndex>
+                                                    <CaseLotQuantity>
+                                                        <xsl:value-of select="@CaseLotQuantity"/>
+                                                    </CaseLotQuantity>
+                                                    <BaseUnitOfMeasure>
+                                                        <xsl:value-of select="@BaseUnitOfMeasure"/>
+                                                    </BaseUnitOfMeasure>
+                                                    <CumulativeQty>
+                                                        <xsl:value-of select="@CumulativeQty"/>
+                                                    </CumulativeQty>
+                                                </CaseLotItem>
+                                            </xsl:for-each>
+                                        </CaseLot>
+                                    </xsl:for-each>
+                                </CaseLotList>
+                                <TextList>
+                                    <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine ='0']/dl:TextList/sho:text">
+                                        <text>
+                                            <lineCount>
+                                                <xsl:value-of select="@lineCount"/>
+                                            </lineCount>
+                                            <xsl:choose>
+                                                <xsl:when test="substring(@text, 18, 1)='E' and string-length(substring(@text, 19, 19))>0">
+                                                    <text>
+                                                        <xsl:value-of select="substring(@text, 19, 19)"/>
+                                                    </text>
+                                                </xsl:when>
+                                                <xsl:otherwise>
+                                                    <xsl:if test="@text">
+                                                        <text>
+                                                            <xsl:value-of select="@text"/>
+                                                        </text>
+                                                    </xsl:if>
+                                                </xsl:otherwise>
+                                            </xsl:choose>
+                                            <textType>
+                                                <xsl:value-of select="@textType"/>
+                                            </textType>
+                                        </text>
+                                    </xsl:for-each>
+                                </TextList>
+                                <xsl:for-each select="dl:DocOrder">
+                                    <DocOrder>
+                                        <xsl:for-each select="sho:PredsrDocs">
+                                            <PredsrDocs>
+                                                <xsl:for-each select="sho:DocumentRef">
+                                                    <DocumentRef>
+                                                        <docType>
+                                                            <xsl:value-of select="@docType"/>
+                                                        </docType>
+                                                        <xsl:if test="@docLine">
+                                                            <docLine>
+                                                                <xsl:value-of select="@docLine"/>
+                                                            </docLine>
+                                                        </xsl:if>
+                                                    </DocumentRef>
+                                                </xsl:for-each>
+                                            </PredsrDocs>
+                                        </xsl:for-each>
+                                    </DocOrder>
+                                </xsl:for-each>
+                                <xsl:for-each select="$Start/dl:Delivery/dl:DeliveryItemList/dl:DeliveryItem[dl:DeliveryLine='0']/dl:DocOrder">
+                                    <DocOrder>
+                                        <xsl:for-each select="sho:PredsrDocs">
+                                            <PredsrDocs>
+                                                <xsl:for-each select="sho:DocumentRef">
+                                                    <DocumentRef>
+                                                        <docType>
+                                                            <xsl:value-of select="@docType"/>
+                                                        </docType>
+                                                        <xsl:if test="@docLine">
+                                                            <docLine>
+                                                                <xsl:value-of select="@docLine"/>
+                                                            </docLine>
+                                                        </xsl:if>
+                                                    </DocumentRef>
+                                                </xsl:for-each>
+                                            </PredsrDocs>
+                                        </xsl:for-each>
+                                    </DocOrder>
+                                </xsl:for-each>
+                            </DeliveryItem>
+                        </xsl:for-each>
+                    </DeliveryItemList>
+                </Delivery>
+                <xsl:for-each select="$Start/so:SalesOrder">
+                    <SalesOrder>
+                        <xsl:for-each select="so:SalesOrderHeader">
+                            <SalesOrderHeader>
+                                <DocumentType>
+                                    <xsl:value-of select="so:DocumentType"/>
+                                </DocumentType>
+                                <SalesOrderNumber>
+                                    <xsl:value-of select="so:SalesOrderNumber"/>
+                                </SalesOrderNumber>
+                                <SalesOrganization>
+                                    <xsl:value-of select="so:SalesOrganization"/>
+                                </SalesOrganization>
+                                <xsl:if test="so:DistributionChannel">
+                                    <DistributionChannel>
+                                        <xsl:value-of select="so:DistributionChannel"/>
+                                    </DistributionChannel>
+                                </xsl:if>
+                                <xsl:choose>
+                                    <xsl:when test="so:SalesOrderType='TA'">
+                                        <SalesOrderType>
+                                            <xsl:value-of select="'OR'"/>
+                                        </SalesOrderType>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:if test="so:SalesOrderType">
+                                            <SalesOrderType>
+                                                <xsl:value-of select="so:SalesOrderType"/>
+                                            </SalesOrderType>
+                                        </xsl:if>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                <xsl:if test="so:Division">
+                                    <Division>
+                                        <xsl:value-of select="so:Division"/>
+                                    </Division>
+                                </xsl:if>
+                                <xsl:if test="so:OrderDate">
+                                    <OrderDate>
+                                        <xsl:value-of select="so:OrderDate"/>
+                                    </OrderDate>
+                                </xsl:if>
+                                <xsl:if test="so:CustomerPurchaseOrderNo">
+                                    <CustomerPurchaseOrderNo>
+                                        <xsl:value-of select="so:CustomerPurchaseOrderNo"/>
+                                    </CustomerPurchaseOrderNo>
+                                </xsl:if>
+                                <xsl:if test="so:CustomerPurchaseOrderType">
+                                    <CustomerPurchaseOrderType>
+                                        <xsl:value-of select="so:CustomerPurchaseOrderType"/>
+                                    </CustomerPurchaseOrderType>
+                                </xsl:if>
+                                <xsl:if test="so:CustomerPOSupplement">
+                                    <CustomerPOSupplement>
+                                        <xsl:value-of select="so:CustomerPOSupplement"/>
+                                    </CustomerPOSupplement>
+                                </xsl:if>
+                                <xsl:if test="so:CustomerPOLong">
+                                    <CustomerPOLong>
+                                        <xsl:value-of select="so:CustomerPOLong"/>
+                                    </CustomerPOLong>
+                                </xsl:if>
+                                <xsl:if test="so:ReasonCode">
+                                    <ReasonCode>
+                                        <xsl:value-of select="so:ReasonCode"/>
+                                    </ReasonCode>
+                                </xsl:if>
+                                <xsl:if test="so:NameOfOrderer">
+                                    <NameOfOrderer>
+                                        <xsl:value-of select="so:NameOfOrderer"/>
+                                    </NameOfOrderer>
+                                </xsl:if>
+                                <xsl:if test="so:CustomerReference">
+                                    <CustomerReference>
+                                        <xsl:value-of select="so:CustomerReference"/>
+                                    </CustomerReference>
+                                </xsl:if>
+                                <xsl:if test="so:SalesOffice">
+                                    <SalesOffice>
+                                        <xsl:value-of select="so:SalesOffice"/>
+                                    </SalesOffice>
+                                </xsl:if>
+                                <xsl:for-each select="so:CstmAttrList">
+                                    <CstmAttrList>
+                                        <xsl:for-each select="sho1:CstmAttr">
+                                            <CstmAttr/>
+                                        </xsl:for-each>
+                                    </CstmAttrList>
+                                </xsl:for-each>
+                                <xsl:for-each select="so:DateList">
+                                    <DateList>
+                                        <xsl:for-each select="sho1:DateList[@category=(&quot;OrderDate&quot;,&quot;REFDate&quot;,&quot;ValidTo&quot;)]">
+                                            <DateList>
+                                                <category>
+                                                    <xsl:value-of select="@category"/>
+                                                </category>
+                                                <dateValue>
+                                                    <xsl:value-of select="@dateValue"/>
+                                                </dateValue>
+                                            </DateList>
+                                        </xsl:for-each>
+                                    </DateList>
+                                </xsl:for-each>
+                            </SalesOrderHeader>
+                        </xsl:for-each>
+                        <xsl:for-each select="so:SalesOrderItemList">
+                            <SalesOrderItemList>
+                                <xsl:for-each select="so:SalesOrderItem">
+                                    <SalesOrderItem>
+                                        <DocumentType>
+                                            <xsl:value-of select="so:DocumentType"/>
+                                        </DocumentType>
+                                        <xsl:for-each select="so:SalesOrderLineList">
+                                            <SalesOrderLineList>
+                                                <xsl:for-each select="so:SalesOrderLineItem">
+                                                    <SalesOrderLineItem>
+                                                        <DocumentType>
+                                                            <xsl:value-of select="so:DocumentType"/>
+                                                        </DocumentType>
+                                                        <SalesOrderNumber>
+                                                            <xsl:value-of select="so:SalesOrderNumber"/>
+                                                        </SalesOrderNumber>
+                                                        <SalesOrderItem>
+                                                            <xsl:value-of select="so:SalesOrderItem"/>
+                                                        </SalesOrderItem>
+                                                        <SalesOrderLine>
+                                                            <xsl:value-of select="so:SalesOrderLine"/>
+                                                        </SalesOrderLine>
+                                                        <xsl:for-each select="so:CstmAttrList">
+                                                            <CstmAttrList>
+                                                                <xsl:for-each select="sho1:CstmAttr">
+                                                                    <CstmAttr/>
+                                                                </xsl:for-each>
+                                                            </CstmAttrList>
+                                                        </xsl:for-each>
+                                                    </SalesOrderLineItem>
+                                                </xsl:for-each>
+                                            </SalesOrderLineList>
+                                        </xsl:for-each>
+                                        <xsl:choose/>
+                                        <PriceCondList>
+                                            <xsl:for-each select="so:PriceCondList/sho1:priceCondition[@conditionType=(&quot;ZDVK&quot;,&quot;ZDVC&quot;,&quot;KZWI1&quot;)]">
+                                                <priceCondition>
+                                                    <conditionType>
+                                                        <xsl:value-of select="@conditionType"/>
+                                                    </conditionType>
+                                                    <xsl:if test="@conditionClass">
+                                                        <conditionClass>
+                                                            <xsl:value-of select="@conditionClass"/>
+                                                        </conditionClass>
+                                                    </xsl:if>
+                                                    <xsl:if test="@calculationType">
+                                                        <calculationType>
+                                                            <xsl:value-of select="@calculationType"/>
+                                                        </calculationType>
+                                                    </xsl:if>
+                                                    <xsl:if test="sho1:conditionValue">
+                                                        <conditionValue>
+                                                            <xsl:value-of select="sho1:conditionValue"/>
+                                                        </conditionValue>
+                                                    </xsl:if>
+                                                </priceCondition>
+                                            </xsl:for-each>
+                                        </PriceCondList>
+                                        <xsl:for-each select="so:CstmAttrList">
+                                            <CstmAttrList>
+                                                <xsl:for-each select="sho1:CstmAttr">
+                                                    <CstmAttr>
+                                                        <id>
+                                                            <xsl:value-of select="@id"/>
+                                                        </id>
+                                                        <xsl:for-each select="sho1:AttrValue">
+                                                            <AttrValue>
+                                                                <xsl:value-of select="."/>
+                                                            </AttrValue>
+                                                        </xsl:for-each>
+                                                    </CstmAttr>
+                                                </xsl:for-each>
+                                            </CstmAttrList>
+                                        </xsl:for-each>
+                                        <xsl:for-each select="so:QuantityList">
+                                            <QuantityList>
+                                                <xsl:for-each select="sho1:QuantityList">
+                                                    <QuantityList>
+                                                        <category>
+                                                            <xsl:value-of select="@category"/>
+                                                        </category>
+                                                        <value>
+                                                            <xsl:value-of select="@value"/>
+                                                        </value>
+                                                    </QuantityList>
+                                                    <xsl:if test="exists(../../so:OrderedQuantity)">
+                                                        <QuantityList>
+                                                            <category>
+                                                                <xsl:value-of select="'OrderQuantity'"/>
+                                                            </category>
+                                                            <xsl:if test="../../so:OrderedQuantity">
+                                                                <value>
+                                                                    <xsl:value-of select="../../so:OrderedQuantity"/>
+                                                                </value>
+                                                            </xsl:if>
+                                                        </QuantityList>
+                                                    </xsl:if>
+                                                    <xsl:if test="exists(../../so:ConfirmedQuantity)">
+                                                        <QuantityList>
+                                                            <category>
+                                                                <xsl:value-of select="'ConfirmedQuantity'"/>
+                                                            </category>
+                                                            <xsl:if test="../../so:OrderedQuantity">
+                                                                <value>
+                                                                    <xsl:value-of select="../../so:OrderedQuantity"/>
+                                                                </value>
+                                                            </xsl:if>
+                                                        </QuantityList>
+                                                    </xsl:if>
+                                                </xsl:for-each>
+                                            </QuantityList>
+                                        </xsl:for-each>
+                                    </SalesOrderItem>
+                                </xsl:for-each>
+                            </SalesOrderItemList>
+                        </xsl:for-each>
+                    </SalesOrder>
+                </xsl:for-each>
+            </DeliveryNote>
+        </Delivery>
+    </xsl:template>
+</xsl:stylesheet>
